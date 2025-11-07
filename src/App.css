@@ -1,0 +1,537 @@
+/* MiniMax Agent - Professional Trading Terminal Dark Theme */
+body {
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+/* Professional Trading Terminal Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #00ff00, #0080ff);
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #00ff00, #00ffff);
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: #1a1a1a;
+}
+
+/* Glassmorphism utilities */
+.backdrop-blur-glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Professional Glow Effects */
+@keyframes pulse-glow-green {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.9);
+  }
+}
+
+@keyframes pulse-glow-red {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 51, 102, 0.9);
+  }
+}
+
+@keyframes pulse-glow-blue {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 128, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 128, 255, 0.9);
+  }
+}
+
+@keyframes terminal-flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes data-stream {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes countdown {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes market-pulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes profit-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.7);
+  }
+}
+
+@keyframes loss-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 51, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 51, 102, 0.7);
+  }
+}
+
+@keyframes price-flash {
+  0% { background: transparent; }
+  50% { background: rgba(0, 255, 0, 0.3); }
+  100% { background: transparent; }
+}
+
+.animate-pulse-glow-green {
+  animation: pulse-glow-green 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow-red {
+  animation: pulse-glow-red 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow-blue {
+  animation: pulse-glow-blue 2s ease-in-out infinite;
+}
+
+.animate-terminal-flicker {
+  animation: terminal-flicker 3s ease-in-out infinite;
+}
+
+.animate-data-stream {
+  animation: data-stream 2s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-countdown {
+  animation: countdown 1s ease-in-out;
+}
+
+.animate-market-pulse {
+  animation: market-pulse 3s ease-in-out infinite;
+}
+
+.animate-profit-glow {
+  animation: profit-glow 2s ease-in-out infinite;
+}
+
+.animate-loss-pulse {
+  animation: loss-pulse 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow-blue 2s ease-in-out infinite;
+}
+
+/* Professional Trading Terminal Focus States */
+button:focus-visible {
+  outline: 2px solid #00ff00;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 255, 0, 0.2);
+}
+
+button:focus-visible.buy-signal {
+  outline-color: #00ff00;
+  box-shadow: 0 0 0 4px rgba(0, 255, 0, 0.2);
+}
+
+button:focus-visible.sell-signal {
+  outline-color: #ff3366;
+  box-shadow: 0 0 0 4px rgba(255, 51, 102, 0.2);
+}
+
+button:focus-visible.neutral-signal {
+  outline-color: #00ffff;
+  box-shadow: 0 0 0 4px rgba(0, 255, 255, 0.2);
+}
+
+/* Responsive text */
+@media (max-width: 768px) {
+  .text-4xl {
+    font-size: 2.5rem;
+  }
+  
+  .text-3xl {
+    font-size: 2rem;
+  }
+}
+
+/* Professional Trading Terminal Loading States */
+.loading-shimmer {
+  background: linear-gradient(90deg, 
+    #1a1a1a 25%, 
+    #2a2a2a 50%, 
+    #1a1a1a 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.data-point {
+  background: linear-gradient(45deg, #000, #111);
+  border: 1px solid #333;
+  transition: all 0.3s ease;
+}
+
+.data-point:hover {
+  background: linear-gradient(45deg, #111, #222);
+  border-color: #00ff00;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+/* Terminal Grid Background */
+.terminal-grid {
+  background-image: 
+    linear-gradient(rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Data Visualization Effects */
+.price-up {
+  color: #00ff00;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.8);
+}
+
+.price-down {
+  color: #ff3366;
+  text-shadow: 0 0 5px rgba(255, 51, 102, 0.8);
+}
+
+.price-neutral {
+  color: #00ffff;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+}
+
+.price-flash-up {
+  animation: price-flash 0.5s ease-out;
+}
+
+.price-flash-down {
+  animation: price-flash 0.5s ease-out;
+}
+
+/* Bloomberg/TradingView Style Components */
+.terminal-panel {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+.terminal-header {
+  background: linear-gradient(90deg, #111, #222);
+  border-bottom: 1px solid #333;
+  padding: 8px 12px;
+}
+
+.terminal-content {
+  background: #000;
+  padding: 16px;
+}
+
+/* Professional Trading Indicators */
+.trading-indicator {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.signal-strength {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.signal-strength.strong {
+  color: #00ff00;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.signal-strength.medium {
+  color: #ffff00;
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+}
+
+.signal-strength.weak {
+  color: #ff9900;
+  text-shadow: 0 0 10px rgba(255, 153, 0, 0.5);
+}
+
+/* High Frequency Trading Style */
+.hft-ticker {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  animation: terminal-flicker 2s ease-in-out infinite;
+}
+
+/* Terminal Status Indicators */
+.status-online {
+  color: #00ff00;
+  animation: terminal-flicker 3s ease-in-out infinite;
+}
+
+.status-warning {
+  color: #ffff00;
+  animation: terminal-flicker 1s ease-in-out infinite;
+}
+
+.status-error {
+  color: #ff3366;
+  animation: terminal-flicker 0.5s ease-in-out infinite;
+}
+
+/* Professional Typography */
+.trading-font {
+  font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+  font-feature-settings: 'tnum';
+}
+
+.metric-large {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.metric-small {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Bloomberg Terminal Style Layout */
+.bloomberg-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 16px;
+  height: calc(100vh - 120px);
+}
+
+.tradingview-chart {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+.order-book {
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+/* Data Table Professional Styling */
+.data-table {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+.data-table th {
+  background: #111;
+  padding: 8px 12px;
+  border-bottom: 1px solid #333;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid #222;
+  font-family: 'Courier New', monospace;
+}
+
+.data-table tr:hover {
+  background: rgba(0, 255, 0, 0.05);
+}
+
+/* Professional Button States */
+.btn-trading {
+  background: #111;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-trading:hover {
+  background: #222;
+  border-color: #00ff00;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+}
+
+.btn-trading.active {
+  background: #00ff00;
+  color: #000;
+  border-color: #00ff00;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+}
+
+/* Profit/Loss Indicators */
+.profit-indicator {
+  color: #00ff00;
+  font-weight: bold;
+}
+
+.loss-indicator {
+  color: #ff3366;
+  font-weight: bold;
+}
+
+.neutral-indicator {
+  color: #00ffff;
+  font-weight: bold;
+}
+
+/* Market Depth Visualization */
+.market-depth-bid {
+  background: rgba(0, 255, 0, 0.1);
+  border-left: 2px solid #00ff00;
+}
+
+.market-depth-ask {
+  background: rgba(255, 51, 102, 0.1);
+  border-left: 2px solid #ff3366;
+}
+
+/* Print styles for trading terminals */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .terminal-panel {
+    border: 1px solid #ccc !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .terminal-panel {
+    border-width: 2px;
+  }
+  
+  .price-up {
+    color: #00ff00 !important;
+  }
+  
+  .price-down {
+    color: #ff3366 !important;
+  }
+}
+
+/* Reduced Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
